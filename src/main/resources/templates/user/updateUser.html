@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <title>完善个人信息管理页面</title>
+    <!-- Core CSS  -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/glyphicons.min.css}">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+
+    <!-- Core Javascript - via CDN -->
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</head>
+<body>
+<div th:insert="~{user/header :: header}"></div>
+<div id="main">
+    <div th:insert="~{user/sidebar :: sidebar}"></div>
+    <section id="content">
+        <div id="topbar" class="affix">
+            <ol class="breadcrumb">
+                <li><a href="#"><span class="glyphicon glyphicon-home"></span></a></li>
+                <li class="active">完善个人信息</li>
+            </ol>
+        </div>
+        <div class="container">
+
+            <div class="row">
+                <div class="col-md-10 col-lg-11 center-column">
+                    <form th:action="@{/user/updateUserByAcc}" method="post" enctype="multipart/form-data">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div class="panel-title">完善个人信息</div>
+                                <div class="panel-btns pull-right margin-left">
+                                    <a th:href="@{/user/findUser}" class="btn btn-default btn-gradient dropdown-toggle"><span class="glyphicon glyphicon-chevron-left"></span></a>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="col-md-7">
+<!--                                    <div class="form-group">-->
+<!--                                        <div class="input-group"> <span class="input-group-addon">ID</span>-->
+<!--                                            <input type="text" name="id" value="" class="form-control" th:value="${users.id}">-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                    <div class="form-group">
+                                        <div class="input-group"> <span class="input-group-addon">名称</span>
+                                            <input type="text" name="account" th:value="${users.account}" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="input-group"><span class="input-group-addon">性别</span>
+                                            <select name="sex" style="height: 28px">
+                                                <option th:if="${users.sex}==0" name="sex" value="0">女</option>
+                                                <option th:if="${users.sex}==1" value="1" name="sex">男</option>
+                                                <option th:if="${users.sex}!=0" name="sex" value="0">女</option>
+                                                <option th:if="${users.sex}!=1"name="sex" value="1">男</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="input-group"><span class="input-group-addon">手机号码</span>
+                                            <input type="text" name="phone"class="form-control" th:value="${users.phone}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="input-group"><span class="input-group-addon">个性签名</span>
+                                            <textarea type="text" rows="3" class="form-control" name="hobby" th:text="${users.hobby}"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="form-group">
+                                        <input type="submit" value="确认" class="submit btn btn-blue">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

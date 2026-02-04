@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--引入thymeleaf-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>登录</title>
+    <meta name="keywords" content="Admin">
+    <meta name="description" content="Admin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Core CSS  -->
+    <link rel="stylesheet" th:href="@{https://cdn.staticfile.org/twitter-bootstrap/5.1.1/css/bootstrap.min.css}">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/pages.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+
+</head>
+<body class="login-page" th:style="'background-image: url(images/39.jpg)'">
+<!-- Start: Main -->
+<div id="main">
+    <div class="container">
+        <div class="panel d-flex" style="position: relative;width: 1100px;height: 600px;box-shadow: 0 5px 15px black;top: 150px">
+            <div class="panel-img"><img th:src="@{images/38.jpg}" style="width: 800px;height: 850px;"></div>
+            <div class="panel-context d-flex justify-content-center bg-light" style="height: auto;width: 300px;align-items: center">
+                <div class="panel-title" style="width: 250px;height: 500px">
+                    <p class="h1 text-body"><strong>注册</strong></p>
+                    <form th:action="@{registerCheck}" class="cmxform" id="altForm" method="post">
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="text" name="account" class="form-control" autocomplete="off"  placeholder="请输入您的用户名">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input type="password" name="password" class="form-control"  placeholder="请输入您的密码">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <select name="roleId"  style="height:45px;width: 100px;margin-top: 15px;font-size: larger">
+                                        <option value="0">管理员</option>
+                                        <option value="1">用户</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group" style="font-size:18px;color: #fe561f">
+                                <span th:text="${msg}"></span>
+                            </div>
+                        </div>
+
+                        <div class="panel-footer"> <span class="panel-title-sm pull-left" style="padding-top: 7px;"></span>
+                            <div class="form-group margin-bottom-none">
+                                <input class="button pull-center" type="submit" value="注 册" />
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End: Main -->
+</body>
+<style>
+    .form-control{
+        width: 230px;
+        margin: 26px 0;
+        outline: none;
+        border: 0;
+        padding: 10px;
+        border-bottom: 3px solid rgb(80,80,170);
+        font: 900 16px '';
+    }
+    .button{
+        position: absolute;
+        margin: 20px;
+        bottom: 40px;
+        display: block;
+        width: 200px;
+        height: 60px;
+        font: 900 30px '';
+        text-decoration: none;
+        line-height: 50px;
+        border-radius: 30px;
+        background-image: linear-gradient(to left,
+        #9c88ff,#3cadeb);
+        text-align: center;
+    }
+</style>
+</html>

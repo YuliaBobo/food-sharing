@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--引入thymeleaf-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Title</title>
+</head>
+
+<body>
+<div th:fragment="sidebar" style="margin-top: 56px;">
+    <aside id="sidebar" class="affix">
+        <div id="sidebar-search"><span class="glyphicon glyphicon-th-list" style="margin-top: 15px;margin-right: 32px;width: 18px"></span><span class="sidebar-title" style="font-size: larger;font-weight: 500;"><strong>菜单列表</strong></span></div>
+        <div id="sidebar-menu">
+            <div id="accordion">
+            <ul class="nav sidebar-nav">
+                <li><a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo"><span class="glyphicon glyphicon-edit" style="padding: 15px;left: 15px;"></span>
+                    <span class="sidebar-title">密码信息管理</span></a>
+                </li>
+                <ul id="collapseTwo" class="nav sidebar-nav panel-collapse collapse">
+                    <li><a th:href="@{/user/toUpdatePassword}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>
+                        <span class="sidebar-title">密码信息管理</span></a></li>
+                </ul>
+                <li><a data-toggle="collapse" data-parent="#accordion" href="#collapseThree"><span class="glyphicon glyphicon-edit" style="padding: 15px;left: 15px;"></span>
+                    <span class="sidebar-title">个人信息管理</span></a>
+                </li>
+                <ul id="collapseThree" class="nav sidebar-nav panel-collapse collapse">
+                    <li><a th:href="@{/user/findUser(account=${session.name1})}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>
+                        <span class="sidebar-title">查看个人信息</span></a></li>
+<!--                    <li><a th:href="@{/user/toUpdateUser}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>-->
+<!--                        <span class="sidebar-title">完善个人信息</span></a></li>-->
+                    <!--                    <li><a th:href="@{/}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>-->
+                    <!--                        <span class="sidebar-title">查阅美食信息</span></a></li>-->
+                </ul>
+                <li><a data-toggle="collapse" data-parent="#accordion" href="#collapseOne"><span class="glyphicon glyphicon-edit" style="padding: 15px;left: 15px;"></span>
+                    <span class="sidebar-title">美食信息管理</span></a>
+                </li>
+                <ul id="collapseOne" class="nav sidebar-nav panel-collapse collapse">
+                    <li><a th:href="@{/user/findAllFood(account=${session.name1})}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>
+                        <span class="sidebar-title">美食信息管理</span></a></li>
+                    <li><a th:href="@{/user/toAdd}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>
+                        <span class="sidebar-title">增加美食信息</span></a></li>
+<!--                    <li><a th:href="@{/}"><span class="glyphicon glyphicon-play" style="padding: 15px;left: 15px;"></span>-->
+<!--                        <span class="sidebar-title">查阅美食信息</span></a></li>-->
+                </ul>
+            </ul>
+            </div>
+        </div>
+    </aside>
+</div>
+</body>
+</html>

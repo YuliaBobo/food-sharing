@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--引入thymeleaf-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Header</title>
+</head>
+<body>
+<div th:fragment="header">
+    <header class="navbar navbar-fixed-top" style="background-image: none; background-color: rgb(240, 240, 240);">
+        <nav class="navbar navbar-default" role="navigation">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <a class="navbar-brand" style="width: 70px" href="#">
+                        <img th:src="@{/images/logo.png}" alt="logo" style="margin-top:-5px;height: 50px;width: 60px">
+                    </a>
+                </div>
+                <div>
+                    <p class="navbar-text" style="margin-top: 19px;font-size: x-large;font-weight: 600">后台管理中心</p>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <span class="glyphicon glyphicon-user" data-toggle="dropdown"></span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul class="dropdown-menu" style="min-width: 0;left: 0">
+                            <li><a class="user" style="margin-left: -6px;"><span th:text="${session.name1}"></span> </a></li>
+                        </ul>
+                    </li>
+
+                    <li><a th:href="@{/}"><span class="glyphicon glyphicon-log-out"></span>退出</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header></div>
+</body>
+</html>
